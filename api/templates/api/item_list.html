@@ -1,0 +1,44 @@
+{% extends 'api/base.html' %}
+
+{% block content %}
+<div style="background: #f8f9fa; padding: 15px; margin-bottom: 20px; border: 1px solid #dee2e6;">
+    <h4 style="margin-bottom: 10px;">REST API Endpoints</h4>
+    <p style="margin: 5px 0;">Access the REST API at: <code>/api/v1/items/</code></p>
+    <p style="margin: 5px 0;">Available methods: GET (list), POST (create), GET /{id}/ (retrieve), PUT/PATCH /{id}/ (update), DELETE /{id}/ (delete)</p>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <h3>Items List</h3>
+    <a href="{% url 'item-create' %}">Add New Item</a>
+</div>
+
+{% if items %}
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background: #e9ecef;">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description|truncatewords:15 }}</td>
+            <td>{{ item.created_at|date:"M d, Y H:i" }}</td>
+            <td>
+                <a href="{% url 'item-update' item.id %}">Edit</a> |
+                <a href="{% url 'item-delete' item.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No items found. <a href="{% url 'item-create' %}">Create your first item</a></p>
+{% endif %}
+{% endblock %}
